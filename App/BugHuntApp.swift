@@ -19,6 +19,7 @@ struct RootView: View {
         switch game.screen {
         case .start: StartView()
         case .signUp: SignUpStageView()
+        case .cart: CartStageView()
         case .comingSoon: ComingSoonView()
         }
     }

@@ -8,6 +8,11 @@ struct HuntSessionTests {
         (.nameField, .p2),
         (.registerButton, .p2),
         (.signUpMessage(isPlantedBug: true), .p2),
+        (.total, .p3),
+        (.quantity(.notebook), .p4),
+        (.quantity(.pen), .p4),
+        (.minusButton(.notebook), .p4),
+        (.minusButton(.pen), .p4),
     ])
     func correctSpots(spot: Spot, bug: PlantedBug) {
         var session = HuntSession()
@@ -17,12 +22,26 @@ struct HuntSessionTests {
 
     @Test("正しい動きの場所は、何度押しても数に影響しない", arguments: [
         Spot.emailField, .signUpMessage(isPlantedBug: false), .elsewhere,
+        .productInfo(.notebook), .productInfo(.pen), .plusButton(.notebook), .plusButton(.pen), .shipping,
     ])
     func wrongSpots(spot: Spot) {
         var session = HuntSession()
         #expect(session.tap(spot) == .correctBehavior)
         #expect(session.tap(spot) == .correctBehavior)
-        #expect(session.foundCount(in: .signUp) == 0)
+        #expect(session.found.isEmpty)
+    }
+
+    @Test("ステージ1と2の数は、別々に数える")
+    func stagesAreCountedSeparately() {
+        var session = HuntSession()
+        _ = session.tap(.passwordField)
+        _ = session.tap(.total)
+        _ = session.tap(.quantity(.pen))
+        #expect(session.tap(.minusButton(.notebook)) == .alreadyFound(.p4))
+        #expect(session.foundCount(in: .signUp) == 1)
+        #expect(session.foundCount(in: .cart) == 2)
+        #expect(!session.isCleared(.signUp))
+        #expect(session.isCleared(.cart))
     }
 
     @Test("同じバグを別の場所から2回見つけても、1個と数える")

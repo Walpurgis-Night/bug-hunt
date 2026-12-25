@@ -5,10 +5,15 @@ public enum PlantedBug: String, CaseIterable, Sendable {
     case p1
     /// 名前が空でも登録できる
     case p2
+    /// 合計がいつも50円多い
+    case p3
+    /// 個数が0より小さくなる
+    case p4
 
     public var stage: Stage {
         switch self {
         case .p1, .p2: .signUp
+        case .p3, .p4: .cart
         }
     }
 
@@ -16,6 +21,8 @@ public enum PlantedBug: String, CaseIterable, Sendable {
         switch self {
         case .p1: "パスワードが丸見え"
         case .p2: "名前が空でも登録できる"
+        case .p3: "合計が50円多い"
+        case .p4: "個数が0より小さくなる"
         }
     }
 
@@ -23,6 +30,8 @@ public enum PlantedBug: String, CaseIterable, Sendable {
         switch self {
         case .p1: "近くの人に、ひみつのパスワードを見られちゃうよ。本当は「●」でかくすのが正しい動き。"
         case .p2: "名前がないと、だれが登録したのかわからないよ。本当は「名前を入力してください」と出て、登録できないのが正しい動き。"
+        case .p3: "このままだと、お金を多くはらうことになっちゃうよ。本当は、商品の金額をたした数と同じになるのが正しい動き。"
+        case .p4: "「−1個」の買い物なんて、できないよね。本当は、0で止まるのが正しい動き。"
         }
     }
 
@@ -30,12 +39,15 @@ public enum PlantedBug: String, CaseIterable, Sendable {
         switch self {
         case .p1: "人に見られたら困るものが、そのまま出ていないか見てみよう。"
         case .p2: "わざと何も書かずに、ボタンを押してみよう。"
+        case .p3: "商品の金額を自分でたして、合計とくらべてみよう。"
+        case .p4: "「−」を何回も押して、どこまでへるか見てみよう。"
         }
     }
 }
 
 public enum Stage: CaseIterable, Sendable {
     case signUp
+    case cart
 
     public var bugs: [PlantedBug] {
         PlantedBug.allCases.filter { $0.stage == self }

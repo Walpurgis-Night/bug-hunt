@@ -1,28 +1,7 @@
 import XCTest
 
 @MainActor
-final class SignUpStageTests: XCTestCase {
-    private var app: XCUIApplication!
-
-    override func setUp() async throws {
-        continueAfterFailure = false
-        app = XCUIApplication()
-        app.launch()
-        app.buttons["start.begin"].tap()
-    }
-
-    private func expectTitle(_ text: String, line: UInt = #line) {
-        let title = app.staticTexts["feedback.title"]
-        XCTAssertTrue(title.waitForExistence(timeout: 5), line: line)
-        XCTAssertEqual(title.label, text, line: line)
-    }
-
-    private func expectCount(_ count: Int, line: UInt = #line) {
-        let label = app.staticTexts["stage.count"]
-        XCTAssertTrue(label.waitForExistence(timeout: 5), line: line)
-        XCTAssertEqual(label.label, "見つけたバグ \(count)／2", line: line)
-    }
-
+final class SignUpStageTests: StageTestCase {
     /// P1とP2を見つけて、次へ進める。
     func testFindBothBugs() {
         // P1：隠れない入力欄に、パスワードがそのまま入っている。
@@ -32,7 +11,7 @@ final class SignUpStageTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["stage.huntBanner"].exists)
         app.buttons["spot.password"].tap()
         expectTitle("正解！")
-        app.buttons["feedback.close"].tap()
+        closeFeedback()
         expectCount(1)
 
         // P2：名前が空のまま登録できてしまう。その表示をタップしても正解になる。
@@ -41,11 +20,13 @@ final class SignUpStageTests: XCTestCase {
         app.buttons["stage.hunt"].tap()
         app.buttons["spot.message"].tap()
         expectTitle("正解！")
-        app.buttons["feedback.close"].tap()
+        closeFeedback()
         expectCount(2)
 
         app.buttons["stage.next"].tap()
-        XCTAssertEqual(app.staticTexts["comingSoon.count"].label, "見つけたバグ：2個")
+        // ステージ2に進み、数え直しになる。
+        XCTAssertTrue(app.staticTexts["買い物かご"].waitForExistence(timeout: 5))
+        expectCount(0)
     }
 
     /// 正しい所をタップしても減点されず、探すモードの間はボタンが動かない。
@@ -53,17 +34,17 @@ final class SignUpStageTests: XCTestCase {
         app.buttons["stage.hunt"].tap()
         app.buttons["spot.email"].tap()
         expectTitle("ここは正しい動きだよ")
-        app.buttons["feedback.close"].tap()
+        closeFeedback()
         app.staticTexts["会員登録"].tap()
         expectTitle("ここは正しい動きだよ")
-        app.buttons["feedback.close"].tap()
+        closeFeedback()
         // 画面の下のほうの、何もない所
         app.scrollViews.firstMatch.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.95)).tap()
         expectTitle("ここは正しい動きだよ")
-        app.buttons["feedback.close"].tap()
+        closeFeedback()
         app.buttons["spot.register"].tap()
         expectTitle("正解！")
-        app.buttons["feedback.close"].tap()
+        closeFeedback()
         XCTAssertFalse(app.staticTexts["登録しました"].exists)
         expectCount(1)
 
@@ -71,7 +52,7 @@ final class SignUpStageTests: XCTestCase {
         app.buttons["stage.hunt"].tap()
         app.buttons["spot.name"].tap()
         expectTitle("このバグはもう見つけたよ")
-        app.buttons["feedback.close"].tap()
+        closeFeedback()
         app.buttons["stage.hunt"].tap()
         expectCount(1)
     }
@@ -80,16 +61,18 @@ final class SignUpStageTests: XCTestCase {
     func testRevealAnswers() {
         app.buttons["stage.reveal"].tap()
         expectTitle("答え")
-        app.buttons["feedback.close"].tap()
+        closeFeedback()
         app.buttons["stage.hunt"].tap()
         app.buttons["spot.password"].tap()
         expectTitle("このバグはもう答えを見たよ")
-        app.buttons["feedback.close"].tap()
+        closeFeedback()
         app.buttons["stage.reveal"].tap()
         expectTitle("答え")
-        app.buttons["feedback.close"].tap()
+        closeFeedback()
         expectCount(0)
         app.buttons["stage.next"].tap()
+        skipStageByRevealing()
+        XCTAssertEqual(app.staticTexts["comingSoon.count"].label, "見つけたバグ：0個")
         app.buttons["comingSoon.back"].tap()
         app.buttons["start.begin"].tap()
         expectCount(0)

@@ -6,6 +6,12 @@ public enum Spot: Hashable, Sendable {
     case registerButton
     /// 登録の結果の表示。バグで出たものかどうかで、正解かどうかが変わる。
     case signUpMessage(isPlantedBug: Bool)
+    case productInfo(Product)
+    case quantity(Product)
+    case minusButton(Product)
+    case plusButton(Product)
+    case shipping
+    case total
     /// 見出しや余白など
     case elsewhere
 
@@ -14,7 +20,10 @@ public enum Spot: Hashable, Sendable {
         switch self {
         case .passwordField: .p1
         case .nameField, .registerButton, .signUpMessage(isPlantedBug: true): .p2
-        case .emailField, .signUpMessage(isPlantedBug: false), .elsewhere: nil
+        case .total: .p3
+        case .quantity, .minusButton: .p4
+        case .emailField, .signUpMessage(isPlantedBug: false): nil
+        case .productInfo, .plusButton, .shipping, .elsewhere: nil
         }
     }
 }
