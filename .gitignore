@@ -1,0 +1,14 @@
+# 公開を決めるまで、GitHubに入れない文書
+/指示文.md
+/PLAN.md
+/CLAUDE.md
+/_decisions_*.md
+/handover_*.md
+
+# 個人の開発者情報（署名の設定）
+Local.xcconfig
+
+.build/
+.DS_Store
+xcuserdata/
+DerivedData/
