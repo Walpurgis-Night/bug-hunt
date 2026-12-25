@@ -22,7 +22,7 @@ struct RootView: View {
         case .cart: CartStageView()
         case .reservation: ReservationStageView()
         case .result: ResultView()
-        case .record: RecordPlaceholderView()
+        case .record: RecordView()
         }
     }
 }

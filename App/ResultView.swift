@@ -54,21 +54,3 @@ struct ResultView: View {
         .accessibilityIdentifier("result.\(bug.rawValue)")
     }
 }
-
-/// 制作記録ができるまでの仮の画面
-struct RecordPlaceholderView: View {
-    @Environment(GameModel.self) private var game
-
-    var body: some View {
-        VStack(spacing: 24) {
-            Text("制作記録").font(.title.bold())
-            Text("制作記録は準備中です。")
-                .foregroundStyle(.secondary)
-                .accessibilityIdentifier("record.placeholder")
-            Button("結果にもどる", action: game.showResult)
-                .buttonStyle(.borderedProminent)
-                .accessibilityIdentifier("record.back")
-        }
-        .padding(24)
-    }
-}
