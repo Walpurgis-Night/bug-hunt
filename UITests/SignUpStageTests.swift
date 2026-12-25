@@ -66,15 +66,28 @@ final class SignUpStageTests: XCTestCase {
         app.buttons["feedback.close"].tap()
         XCTAssertFalse(app.staticTexts["登録しました"].exists)
         expectCount(1)
+
+        // 同じバグをもう一度タップすると、見つけたことを伝える。数は増えない。
+        app.buttons["stage.hunt"].tap()
+        app.buttons["spot.name"].tap()
+        expectTitle("このバグはもう見つけたよ")
+        app.buttons["feedback.close"].tap()
+        app.buttons["stage.hunt"].tap()
+        expectCount(1)
     }
 
     /// 答えを見たバグは数に入らないが、次へは進める。やり直すと数は0に戻る。
     func testRevealAnswers() {
-        for _ in 1...2 {
-            app.buttons["stage.reveal"].tap()
-            expectTitle("答え")
-            app.buttons["feedback.close"].tap()
-        }
+        app.buttons["stage.reveal"].tap()
+        expectTitle("答え")
+        app.buttons["feedback.close"].tap()
+        app.buttons["stage.hunt"].tap()
+        app.buttons["spot.password"].tap()
+        expectTitle("このバグはもう答えを見たよ")
+        app.buttons["feedback.close"].tap()
+        app.buttons["stage.reveal"].tap()
+        expectTitle("答え")
+        app.buttons["feedback.close"].tap()
         expectCount(0)
         app.buttons["stage.next"].tap()
         app.buttons["comingSoon.back"].tap()

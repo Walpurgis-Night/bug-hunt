@@ -31,7 +31,8 @@ struct FeedbackCard: View {
     private var title: String {
         switch feedback {
         case .found: "正解！"
-        case .alreadyDone: "このバグはもう確認しました"
+        case .alreadyFound: "このバグはもう見つけたよ"
+        case .alreadyRevealed: "このバグはもう答えを見たよ"
         case .correctBehavior: "ここは正しい動きだよ"
         case .answer: "答え"
         }
@@ -41,7 +42,7 @@ struct FeedbackCard: View {
     private var bug: PlantedBug? {
         switch feedback {
         case .found(let bug), .answer(let bug): bug
-        case .alreadyDone, .correctBehavior: nil
+        case .alreadyFound, .alreadyRevealed, .correctBehavior: nil
         }
     }
 
@@ -50,11 +51,11 @@ struct FeedbackCard: View {
             .font(.headline)
             .accessibilityIdentifier("feedback.bug")
         VStack(alignment: .leading, spacing: 4) {
-            Text("なぜ問題か").font(.subheadline.bold()).foregroundStyle(.secondary)
+            Text("どうしてダメなの？").font(.subheadline.bold()).foregroundStyle(.secondary)
             Text(bug.whyItMatters)
         }
         VStack(alignment: .leading, spacing: 4) {
-            Text("どうやって見つけるか").font(.subheadline.bold()).foregroundStyle(.secondary)
+            Text("見つけるコツ").font(.subheadline.bold()).foregroundStyle(.secondary)
             Text(bug.howToFind)
         }
     }

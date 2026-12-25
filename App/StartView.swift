@@ -14,7 +14,7 @@ struct StartView: View {
             Text("バグ探しゲーム")
                 .font(.largeTitle.bold())
                 .accessibilityIdentifier("start.title")
-            Text("アプリのおかしな動き「バグ」を探そう。\n「ここが変！」を押して、変な所をタップ。")
+            Text("このアプリには、まちがい「バグ」が\nかくれているよ。見つけられるかな？\n\n「ここが変！」を押して、\n変な所をタップしてね。")
                 .multilineTextAlignment(.center)
             Spacer()
             Button(action: game.startGame) {

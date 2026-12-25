@@ -21,8 +21,9 @@ public enum Spot: Hashable, Sendable {
 
 public enum TapResult: Equatable, Sendable {
     case found(PlantedBug)
-    /// もう見つけたか、答えを見たバグ
-    case alreadyDone(PlantedBug)
+    case alreadyFound(PlantedBug)
+    /// もう答えを見たバグ
+    case alreadyRevealed(PlantedBug)
     case correctBehavior
 }
 
@@ -36,7 +37,8 @@ public struct HuntSession: Sendable {
 
     public mutating func tap(_ spot: Spot) -> TapResult {
         guard let bug = spot.bug else { return .correctBehavior }
-        guard !isDone(bug) else { return .alreadyDone(bug) }
+        if found.contains(bug) { return .alreadyFound(bug) }
+        if revealed.contains(bug) { return .alreadyRevealed(bug) }
         found.insert(bug)
         return .found(bug)
     }

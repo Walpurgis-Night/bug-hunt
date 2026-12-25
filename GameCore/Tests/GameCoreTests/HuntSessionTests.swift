@@ -29,7 +29,7 @@ struct HuntSessionTests {
     func sameBugCountsOnce() {
         var session = HuntSession()
         _ = session.tap(.nameField)
-        #expect(session.tap(.registerButton) == .alreadyDone(.p2))
+        #expect(session.tap(.registerButton) == .alreadyFound(.p2))
         #expect(session.foundCount(in: .signUp) == 1)
         #expect(!session.isCleared(.signUp))
     }
@@ -51,7 +51,7 @@ struct HuntSessionTests {
         #expect(!session.isCleared(.signUp))
         #expect(session.revealNext(in: .signUp) == .p2)
         #expect(session.isCleared(.signUp))
-        #expect(session.tap(.passwordField) == .alreadyDone(.p1))
+        #expect(session.tap(.passwordField) == .alreadyRevealed(.p1))
         #expect(session.foundCount(in: .signUp) == 0)
     }
 

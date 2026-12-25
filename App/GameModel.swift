@@ -9,7 +9,8 @@ final class GameModel {
     /// 画面の中央に出す説明。
     enum Feedback: Equatable {
         case found(PlantedBug)
-        case alreadyDone(PlantedBug)
+        case alreadyFound
+        case alreadyRevealed
         case correctBehavior
         case answer(PlantedBug)
     }
@@ -42,7 +43,8 @@ final class GameModel {
         case .found(let bug):
             feedback = .found(bug)
             isHunting = false
-        case .alreadyDone(let bug): feedback = .alreadyDone(bug)
+        case .alreadyFound: feedback = .alreadyFound
+        case .alreadyRevealed: feedback = .alreadyRevealed
         case .correctBehavior: feedback = .correctBehavior
         }
     }

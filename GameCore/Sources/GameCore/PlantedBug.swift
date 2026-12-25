@@ -21,15 +21,15 @@ public enum PlantedBug: String, CaseIterable, Sendable {
 
     public var whyItMatters: String {
         switch self {
-        case .p1: "画面をのぞいた人に、パスワードを知られてしまいます。本当は「●」で隠します。"
-        case .p2: "だれの登録かわからなくなります。本当は「名前を入力してください」と出て、登録できません。"
+        case .p1: "近くの人に、ひみつのパスワードを見られちゃうよ。本当は「●」でかくすのが正しい動き。"
+        case .p2: "名前がないと、だれが登録したのかわからないよ。本当は「名前を入力してください」と出て、登録できないのが正しい動き。"
         }
     }
 
     public var howToFind: String {
         switch self {
-        case .p1: "人に見られて困る文字が、そのまま出ていないかを見ます。"
-        case .p2: "入力欄を空のままにして、ボタンを押してみます。"
+        case .p1: "人に見られたら困るものが、そのまま出ていないか見てみよう。"
+        case .p2: "わざと何も書かずに、ボタンを押してみよう。"
         }
     }
 }
