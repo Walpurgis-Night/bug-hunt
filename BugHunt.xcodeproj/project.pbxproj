@@ -5,6 +5,16 @@
 	};
 	objectVersion = 77;
 	objects = {
+		B06600000000000000000070 /* GameCore */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = GameCore;
+		};
+		B06600000000000000000071 /* GameCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B06600000000000000000070;
+			productName = GameCore;
+		};
+		B06600000000000000000072 /* GameCore in Frameworks */ = {isa = PBXBuildFile; productRef = B06600000000000000000071; };
 		B06600000000000000000040 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B06600000000000000000001;
@@ -57,6 +67,9 @@
 				B06600000000000000000013,
 			);
 			name = BugHunt;
+			packageProductDependencies = (
+				B06600000000000000000071,
+			);
 			productName = BugHunt;
 			productReference = B06600000000000000000011;
 			productType = "com.apple.product-type.application";
@@ -100,6 +113,9 @@
 				Base,
 			);
 			mainGroup = B06600000000000000000002;
+			packageReferences = (
+				B06600000000000000000070,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = B06600000000000000000003;
 			projectDirPath = "";
@@ -120,6 +136,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B06600000000000000000072,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
