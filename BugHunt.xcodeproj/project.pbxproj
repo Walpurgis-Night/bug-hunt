@@ -1,0 +1,246 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		B06600000000000000000040 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B06600000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = B06600000000000000000020;
+			remoteInfo = BugHunt;
+		};
+		B06600000000000000000041 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B06600000000000000000020;
+			targetProxy = B06600000000000000000040;
+		};
+		B06600000000000000000010 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Shared.xcconfig; sourceTree = "<group>"; };
+		B06600000000000000000011 /* BugHunt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BugHunt.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B06600000000000000000012 /* BugHuntUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BugHuntUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B06600000000000000000013 /* App */ = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
+		B06600000000000000000014 /* UITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = UITests; sourceTree = "<group>"; };
+		B06600000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				B06600000000000000000013,
+				B06600000000000000000014,
+				B06600000000000000000010,
+				B06600000000000000000003,
+			);
+			sourceTree = "<group>";
+		};
+		B06600000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B06600000000000000000011,
+				B06600000000000000000012,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B06600000000000000000020 /* BugHunt */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B06600000000000000000061;
+			buildPhases = (
+				B06600000000000000000030,
+				B06600000000000000000031,
+				B06600000000000000000032,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B06600000000000000000013,
+			);
+			name = BugHunt;
+			productName = BugHunt;
+			productReference = B06600000000000000000011;
+			productType = "com.apple.product-type.application";
+		};
+		B06600000000000000000021 /* BugHuntUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B06600000000000000000062;
+			buildPhases = (
+				B06600000000000000000035,
+				B06600000000000000000036,
+				B06600000000000000000037,
+			);
+			buildRules = (
+			);
+			dependencies = (B06600000000000000000041,
+			);
+			fileSystemSynchronizedGroups = (
+				B06600000000000000000014,
+			);
+			name = BugHuntUITests;
+			productName = BugHuntUITests;
+			productReference = B06600000000000000000012;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		B06600000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					B06600000000000000000021 = {
+						TestTargetID = B06600000000000000000020;
+					};
+				};
+			};
+			buildConfigurationList = B06600000000000000000060;
+			developmentRegion = ja;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ja,
+				Base,
+			);
+			mainGroup = B06600000000000000000002;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B06600000000000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B06600000000000000000020,
+				B06600000000000000000021,
+			);
+		};
+		B06600000000000000000030 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B06600000000000000000031 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B06600000000000000000032 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B06600000000000000000035 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B06600000000000000000036 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B06600000000000000000037 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B06600000000000000000050 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B06600000000000000000010 /* Shared.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ONLY_ACTIVE_ARCH = YES;
+				ENABLE_TESTABILITY = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			};
+			name = Debug;
+		};
+		B06600000000000000000051 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B06600000000000000000010 /* Shared.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				VALIDATE_PRODUCT = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		B06600000000000000000052 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.walpurgis-night.bughunt";
+				INFOPLIST_KEY_CFBundleDisplayName = "バグ探しゲーム";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			};
+			name = Debug;
+		};
+		B06600000000000000000053 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.walpurgis-night.bughunt";
+				INFOPLIST_KEY_CFBundleDisplayName = "バグ探しゲーム";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			};
+			name = Release;
+		};
+		B06600000000000000000054 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.walpurgis-night.bughunt.uitests";
+				TEST_TARGET_NAME = BugHunt;
+			};
+			name = Debug;
+		};
+		B06600000000000000000055 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.walpurgis-night.bughunt.uitests";
+				TEST_TARGET_NAME = BugHunt;
+			};
+			name = Release;
+		};
+		B06600000000000000000060 /* project */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B06600000000000000000050 /* Debug */,
+				B06600000000000000000051 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B06600000000000000000061 /* BugHunt */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B06600000000000000000052 /* Debug */,
+				B06600000000000000000053 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B06600000000000000000062 /* BugHuntUITests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B06600000000000000000054 /* Debug */,
+				B06600000000000000000055 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = B06600000000000000000001 /* Project object */;
+}
