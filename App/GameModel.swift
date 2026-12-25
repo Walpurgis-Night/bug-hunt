@@ -4,7 +4,7 @@ import Observation
 /// 画面の移り変わりと、探すモードの状態。判定や数え方は GameCore にまとめている。
 @MainActor @Observable
 final class GameModel {
-    enum Screen { case start, signUp, cart, comingSoon }
+    enum Screen { case start, signUp, cart, reservation, result, record }
 
     /// 画面の中央に出す説明。
     enum Feedback: Equatable {
@@ -21,6 +21,7 @@ final class GameModel {
     private(set) var feedback: Feedback?
     var signUp = SignUpForm()
     var cart = Cart()
+    var reservation = ReservationForm(now: .now)
 
     func startGame() {
         session = HuntSession()
@@ -33,14 +34,23 @@ final class GameModel {
 
     func backToStart() { screen = .start }
 
-    func finishSignUp() {
-        isHunting = false
-        screen = .cart
-    }
+    func finishSignUp() { move(to: .cart) }
 
     func finishCart() {
+        // 「明日」がずれないよう、予約の画面を開くときに作る。
+        reservation = ReservationForm(now: .now)
+        move(to: .reservation)
+    }
+
+    func finishReservation() { move(to: .result) }
+
+    func showRecord() { screen = .record }
+
+    func showResult() { screen = .result }
+
+    private func move(to next: Screen) {
         isHunting = false
-        screen = .comingSoon
+        screen = next
     }
 
     func toggleHunting() { isHunting.toggle() }

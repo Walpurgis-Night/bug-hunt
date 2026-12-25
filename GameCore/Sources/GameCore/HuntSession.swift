@@ -12,6 +12,12 @@ public enum Spot: Hashable, Sendable {
     case plusButton(Product)
     case shipping
     case total
+    case dateField
+    case timeField
+    case reserveButton
+    case cancelButton
+    /// 予約の結果の表示。どのバグで出たものかで、正解が変わる。
+    case reservationMessage(bug: PlantedBug?)
     /// 見出しや余白など
     case elsewhere
 
@@ -22,8 +28,11 @@ public enum Spot: Hashable, Sendable {
         case .nameField, .registerButton, .signUpMessage(isPlantedBug: true): .p2
         case .total: .p3
         case .quantity, .minusButton: .p4
+        case .dateField, .reserveButton: .p5
+        case .cancelButton: .p6
+        case .reservationMessage(let bug): bug
         case .emailField, .signUpMessage(isPlantedBug: false): nil
-        case .productInfo, .plusButton, .shipping, .elsewhere: nil
+        case .productInfo, .plusButton, .shipping, .timeField, .elsewhere: nil
         }
     }
 }
@@ -62,6 +71,8 @@ public struct HuntSession: Sendable {
     public func foundCount(in stage: Stage) -> Int {
         stage.bugs.filter(found.contains).count
     }
+
+    public func isFound(_ bug: PlantedBug) -> Bool { found.contains(bug) }
 
     public func isCleared(_ stage: Stage) -> Bool {
         stage.bugs.allSatisfy(isDone)

@@ -20,7 +20,9 @@ struct RootView: View {
         case .start: StartView()
         case .signUp: SignUpStageView()
         case .cart: CartStageView()
-        case .comingSoon: ComingSoonView()
+        case .reservation: ReservationStageView()
+        case .result: ResultView()
+        case .record: RecordPlaceholderView()
         }
     }
 }

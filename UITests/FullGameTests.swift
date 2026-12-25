@@ -1,0 +1,31 @@
+import XCTest
+
+@MainActor
+final class FullGameTests: StageTestCase {
+    private func find(_ spots: String...) {
+        for spot in spots {
+            app.buttons["stage.hunt"].tap()
+            app.buttons["spot.\(spot)"].tap()
+            expectTitle("正解！")
+            closeFeedback()
+        }
+        app.buttons["stage.next"].tap()
+    }
+
+    /// 最初から結果まで通しで遊べる。もう一度始めると、数は0に戻る。
+    func testPlayThrough() {
+        find("password", "name")
+        find("total", "notebook.quantity")
+        find("date", "cancel")
+        XCTAssertEqual(app.staticTexts["result.count"].label, "見つけたバグ 6／6")
+
+        app.buttons["result.record"].tap()
+        XCTAssertTrue(app.staticTexts["record.placeholder"].waitForExistence(timeout: 5))
+        app.buttons["record.back"].tap()
+        XCTAssertEqual(app.staticTexts["result.count"].label, "見つけたバグ 6／6")
+
+        app.buttons["result.back"].tap()
+        app.buttons["start.begin"].tap()
+        expectCount(0)
+    }
+}

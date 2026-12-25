@@ -27,21 +27,3 @@ struct StartView: View {
         .padding(24)
     }
 }
-
-/// ステージ3ができるまでの仮の画面
-struct ComingSoonView: View {
-    @Environment(GameModel.self) private var game
-
-    var body: some View {
-        VStack(spacing: 24) {
-            Text("ステージ2 クリア！").font(.title.bold())
-            Text("見つけたバグ：\(game.session.found.count)個")
-                .accessibilityIdentifier("comingSoon.count")
-            Text("ステージ3は準備中です。").foregroundStyle(.secondary)
-            Button("最初にもどる", action: game.backToStart)
-                .buttonStyle(.borderedProminent)
-                .accessibilityIdentifier("comingSoon.back")
-        }
-        .padding(24)
-    }
-}

@@ -36,7 +36,9 @@ final class CartStageTests: StageTestCase {
         expectCount(2)
 
         app.buttons["stage.next"].tap()
-        XCTAssertEqual(app.staticTexts["comingSoon.count"].label, "見つけたバグ：2個")
+        // ステージ3に進み、数え直しになる。
+        XCTAssertTrue(app.staticTexts["予約"].waitForExistence(timeout: 5))
+        expectCount(0)
     }
 
     /// 正しい所をタップしても減点されず、探すモードの間は個数が変わらない。
@@ -67,7 +69,8 @@ final class CartStageTests: StageTestCase {
         XCTAssertTrue(app.buttons["cart.pen.plus"].isEnabled)
 
         skipStageByRevealing()
-        app.buttons["comingSoon.back"].tap()
+        skipStageByRevealing()
+        app.buttons["result.back"].tap()
         app.buttons["start.begin"].tap()
         skipStageByRevealing()
         expect("cart.pen.quantity", "1")

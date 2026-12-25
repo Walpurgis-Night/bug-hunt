@@ -50,15 +50,7 @@ struct SignUpStageView: View {
                 .huntSpot(.registerButton, id: "register", label: "登録するボタン")
 
                 if let message = game.signUp.message {
-                    let succeeded = message == .registered
-                    Label {
-                        Text(message.text)
-                    } icon: {
-                        Image(systemName: succeeded ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                            .foregroundStyle(succeeded ? .green : .red)
-                    }
-                        .bold()
-                        .frame(maxWidth: .infinity, minHeight: 44)
+                    ResultMessage(text: message.text, succeeded: message == .registered)
                         .accessibilityIdentifier("signUp.message")
                         .huntSpot(
                             .signUpMessage(isPlantedBug: game.signUp.messageIsPlantedBug),

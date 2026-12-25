@@ -13,6 +13,11 @@ struct HuntSessionTests {
         (.quantity(.pen), .p4),
         (.minusButton(.notebook), .p4),
         (.minusButton(.pen), .p4),
+        (.dateField, .p5),
+        (.reserveButton, .p5),
+        (.reservationMessage(bug: .p5), .p5),
+        (.cancelButton, .p6),
+        (.reservationMessage(bug: .p6), .p6),
     ])
     func correctSpots(spot: Spot, bug: PlantedBug) {
         var session = HuntSession()
@@ -23,6 +28,7 @@ struct HuntSessionTests {
     @Test("正しい動きの場所は、何度押しても数に影響しない", arguments: [
         Spot.emailField, .signUpMessage(isPlantedBug: false), .elsewhere,
         .productInfo(.notebook), .productInfo(.pen), .plusButton(.notebook), .plusButton(.pen), .shipping,
+        .timeField, .reservationMessage(bug: nil),
     ])
     func wrongSpots(spot: Spot) {
         var session = HuntSession()
