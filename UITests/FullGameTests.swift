@@ -21,9 +21,10 @@ final class FullGameTests: StageTestCase {
 
         app.buttons["result.record"].tap()
         XCTAssertTrue(app.staticTexts["制作記録"].waitForExistence(timeout: 5))
-        // 載せる記録が無い間は、無いことを正直に伝える。
-        XCTAssertEqual(app.staticTexts["record.empty"].label, "今回は見つかりませんでした")
-        XCTAssertFalse(app.staticTexts["record.note"].exists)
+        // 作者が選んだ記録がカードで見える。
+        XCTAssertTrue(app.staticTexts["record.note"].exists)
+        XCTAssertTrue(app.staticTexts["B1　「ここが変！」が反応しなかった"].exists)
+        XCTAssertFalse(app.staticTexts["record.empty"].exists)
         app.buttons["record.back"].tap()
         XCTAssertEqual(app.staticTexts["result.count"].label, "見つけたバグ 6／6")
 

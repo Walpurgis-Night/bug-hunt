@@ -18,5 +18,13 @@ public struct BugRecord: Identifiable, Equatable, Sendable {
     public static let maxFeatured = 3
 
     /// 「制作記録」の画面に載せる記録。作者が選んだものだけを、最大3件入れる。
-    public static let featured: [BugRecord] = []
+    public static let featured: [BugRecord] = [
+        BugRecord(
+            id: "B1",
+            title: "「ここが変！」が反応しなかった",
+            problem: "自動テストで、「ここが変！」を押しても1回だけ反応しなかった。（見つけたのはAI）",
+            cause: "アプリではなく、テストのまちがい。パソコンがいそがしいと、ボタンの真ん中ではなく、外側の角を押していた。",
+            fix: "テストが、いつもボタンの真ん中を押すようにした。"
+        ),
+    ]
 }
