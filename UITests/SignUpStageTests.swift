@@ -15,7 +15,7 @@ final class SignUpStageTests: StageTestCase {
         expectCount(1)
 
         // P2：名前が空のまま登録できてしまう。その表示をタップしても正解になる。
-        app.buttons["signUp.register"].tap()
+        tapCenter(app.buttons["signUp.register"])
         XCTAssertTrue(app.staticTexts["登録しました"].waitForExistence(timeout: 5))
         app.buttons["stage.hunt"].tap()
         app.buttons["spot.message"].tap()
@@ -23,7 +23,7 @@ final class SignUpStageTests: StageTestCase {
         closeFeedback()
         expectCount(2)
 
-        app.buttons["stage.next"].tap()
+        tapCenter(app.buttons["stage.next"])
         // ステージ2に進み、数え直しになる。
         XCTAssertTrue(app.staticTexts["買い物かご"].waitForExistence(timeout: 5))
         expectCount(0)
@@ -35,25 +35,25 @@ final class SignUpStageTests: StageTestCase {
         app.buttons["spot.email"].tap()
         expectTitle("ここは正しい動きだよ")
         closeFeedback()
-        app.staticTexts["会員登録"].tap()
+        tapCenter(app.staticTexts["会員登録"])
         expectTitle("ここは正しい動きだよ")
         closeFeedback()
         // 画面の下のほうの、何もない所
         app.scrollViews.firstMatch.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.95)).tap()
         expectTitle("ここは正しい動きだよ")
         closeFeedback()
-        app.buttons["spot.register"].tap()
+        tapCenter(app.buttons["spot.register"])
         expectTitle("正解！")
         closeFeedback()
         XCTAssertFalse(app.staticTexts["登録しました"].exists)
         expectCount(1)
 
         // 同じバグをもう一度タップすると、見つけたことを伝える。数は増えない。
-        app.buttons["stage.hunt"].tap()
+        tapCenter(app.buttons["stage.hunt"])
         app.buttons["spot.name"].tap()
         expectTitle("このバグはもう見つけたよ")
         closeFeedback()
-        app.buttons["stage.hunt"].tap()
+        tapCenter(app.buttons["stage.hunt"])
         expectCount(1)
     }
 
@@ -62,15 +62,15 @@ final class SignUpStageTests: StageTestCase {
         app.buttons["stage.reveal"].tap()
         expectTitle("答え")
         closeFeedback()
-        app.buttons["stage.hunt"].tap()
+        tapCenter(app.buttons["stage.hunt"])
         app.buttons["spot.password"].tap()
         expectTitle("このバグはもう答えを見たよ")
         closeFeedback()
-        app.buttons["stage.reveal"].tap()
+        tapCenter(app.buttons["stage.reveal"])
         expectTitle("答え")
         closeFeedback()
         expectCount(0)
-        app.buttons["stage.next"].tap()
+        tapCenter(app.buttons["stage.next"])
         skipStageByRevealing()
         skipStageByRevealing()
         XCTAssertEqual(app.staticTexts["result.count"].label, "見つけたバグ 0／6")

@@ -38,7 +38,7 @@ final class ReservationStageTests: StageTestCase {
         expectCount(1)
 
         // P6：キャンセルしたのに「予約しました」と出る。
-        app.buttons["reservation.cancel"].tap()
+        tapCenter(app.buttons["reservation.cancel"])
         app.buttons["stage.hunt"].tap()
         app.buttons["spot.message"].tap()
         expectTitle("正解！")
@@ -46,7 +46,7 @@ final class ReservationStageTests: StageTestCase {
         closeFeedback()
         expectCount(2)
 
-        app.buttons["stage.next"].tap()
+        tapCenter(app.buttons["stage.next"])
         XCTAssertEqual(app.staticTexts["result.count"].label, "見つけたバグ 2／6")
     }
 
@@ -56,11 +56,11 @@ final class ReservationStageTests: StageTestCase {
         XCTAssertTrue(app.staticTexts["予約しました"].waitForExistence(timeout: 5))
         app.buttons["stage.hunt"].tap()
         for id in ["spot.message", "spot.time"] {
-            app.buttons[id].tap()
+            tapCenter(app.buttons[id])
             expectTitle("ここは正しい動きだよ")
             closeFeedback()
         }
-        app.buttons["spot.cancel"].tap()
+        tapCenter(app.buttons["spot.cancel"])
         expectTitle("正解！")
         closeFeedback()
         expectCount(1)

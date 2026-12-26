@@ -4,12 +4,12 @@ import XCTest
 final class FullGameTests: StageTestCase {
     private func find(_ spots: String...) {
         for spot in spots {
-            app.buttons["stage.hunt"].tap()
+            tapCenter(app.buttons["stage.hunt"])
             app.buttons["spot.\(spot)"].tap()
             expectTitle("正解！")
             closeFeedback()
         }
-        app.buttons["stage.next"].tap()
+        tapCenter(app.buttons["stage.next"])
     }
 
     /// 最初から結果まで通しで遊べる。もう一度始めると、数は0に戻る。

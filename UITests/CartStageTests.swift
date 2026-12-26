@@ -24,7 +24,7 @@ final class CartStageTests: StageTestCase {
         expectCount(1)
 
         // P4：0の次が−1になる。
-        app.buttons["cart.notebook.minus"].tap()
+        tapCenter(app.buttons["cart.notebook.minus"])
         expect("cart.notebook.quantity", "0")
         app.buttons["cart.notebook.minus"].tap()
         expect("cart.notebook.quantity", "-1")
@@ -35,7 +35,7 @@ final class CartStageTests: StageTestCase {
         closeFeedback()
         expectCount(2)
 
-        app.buttons["stage.next"].tap()
+        tapCenter(app.buttons["stage.next"])
         // ステージ3に進み、数え直しになる。
         XCTAssertTrue(app.staticTexts["予約"].waitForExistence(timeout: 5))
         expectCount(0)
@@ -45,7 +45,7 @@ final class CartStageTests: StageTestCase {
     func testWrongTapsAndHuntMode() {
         app.buttons["stage.hunt"].tap()
         for id in ["spot.notebook.info", "spot.pen.plus", "spot.shipping"] {
-            app.buttons[id].tap()
+            tapCenter(app.buttons[id])
             expectTitle("ここは正しい動きだよ")
             closeFeedback()
         }
