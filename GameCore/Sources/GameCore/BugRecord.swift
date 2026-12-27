@@ -17,7 +17,7 @@ public struct BugRecord: Identifiable, Equatable, Sendable {
 
     public static let maxFeatured = 3
 
-    /// 「制作記録」の画面に載せる記録。作者が選んだものだけを、最大3件入れる。
+    /// 「制作記録」の画面に載せる記録。私が選んだものだけを、最大3件入れる。
     public static let featured: [BugRecord] = [
         BugRecord(
             id: "B1",
